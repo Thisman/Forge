@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+dist
+.forge-tests
+test-results
+playwright-report
+vendor

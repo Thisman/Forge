@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Вега — звёздный сбор</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>✦ ВЕГА</h1>
+        <div>
+          <output id="score">0 / 6</output><span id="time">20.0 c</span>
+        </div>
+      </header>
+      <div id="space" aria-label="Игровое поле"></div>
+      <section>
+        <div>
+          <strong role="status">Соберите 6 звёзд за 20 секунд</strong>
+          <p>Кликните по полю, коснитесь экрана или используйте стрелки.</p>
+        </div>
+        <button>Заново</button>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

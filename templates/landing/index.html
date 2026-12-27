@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Оттиск — мастерская печати</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <strong><i></i> Оттиск</strong><a href="#studio">Мастерская</a
+      ><a href="mailto:hello@example.com">Написать ↗</a>
+    </header>
+    <main>
+      <section>
+        <div class="info">
+          <small>Независимая студия печати</small>
+          <h1>Плакат<br />вручную<span>.</span></h1>
+          <p>
+            Печатаем шелкографией на плотной бумаге. Смешиваем краски и собираем
+            каждый тираж в нашей мастерской.
+          </p>
+          <a class="order" href="mailto:hello@example.com">Обсудить тираж ↗</a>
+        </div>
+        <figure>
+          <div
+            class="print"
+            role="img"
+            aria-label="Абстрактный геометрический плакат"
+          >
+            <div class="art"></div>
+          </div>
+          <figcaption>
+            <output>01 / Орбита</output>
+            <div class="controls" hidden>
+              <button aria-label="Предыдущий плакат">←</button
+              ><button aria-label="Следующий плакат">→</button>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+      <footer id="studio">
+        <strong>Мастерская</strong>
+        <p>
+          Работаем с художниками и небольшими брендами. Для расчёта укажите
+          формат, число цветов и количество экземпляров.
+        </p>
+        <a href="mailto:hello@example.com">hello@example.com ↗</a>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+import { test, expect } from "@forge/testing";
+test("create, filter, edit, reload and delete", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("Добавить", { exact: false }).click();
+  await page.getByLabel("Название", { exact: true }).fill("Волна");
+  await page.getByLabel("Остаток", { exact: true }).fill("7");
+  await page.getByText("Сохранить").click();
+  await page.getByLabel("Поиск").fill("волн");
+  await expect(page.locator("tbody tr")).toHaveCount(1);
+  await page.getByText("Волна", { exact: true }).click();
+  await page.getByLabel("Остаток", { exact: true }).fill("48");
+  await page.getByText("Сохранить").click();
+  await page.reload();
+  await expect(page.getByText("48 шт.")).toBeVisible();
+  await page.getByText("Волна", { exact: true }).click();
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.getByText("Удалить").click();
+  await page.reload();
+  await expect(page.locator("tbody tr")).toHaveCount(5);
+  await expect(page.getByText("Волна")).toHaveCount(0);
+});

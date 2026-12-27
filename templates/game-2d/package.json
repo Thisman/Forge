@@ -1,0 +1,36 @@
+{
+  "name": "@forge/template-game-2d",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run src",
+    "build": "vite build",
+    "test:e2e": "playwright test",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm test:e2e"
+  },
+  "dependencies": {
+    "phaser": "3.90.0",
+    "@forge/core": "workspace:*",
+    "@forge/game-debug": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "typescript-eslint": "8.77.0",
+    "prettier": "3.10.3",
+    "@forge/testing": "workspace:*"
+  }
+}
