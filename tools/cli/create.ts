@@ -3,7 +3,12 @@ import { basename, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 
 export const root = resolve(import.meta.dirname, "../..");
-export const templates = ["landing", "admin", "game-2d"] as const;
+export const templates = [
+  "landing",
+  "admin",
+  "game-2d",
+  "multiplayer",
+] as const;
 const readJson = (file: string) => JSON.parse(readFileSync(file, "utf8"));
 const writeJson = (file: string, value: unknown) =>
   writeFileSync(file, JSON.stringify(value, null, 2) + "\n");
@@ -35,6 +40,7 @@ export function create(template: string, destination: string, git = true) {
     "AGENTS.md",
     "README.md",
     "playwright.config.ts",
+    ...(template === "multiplayer" ? ["vite.config.ts"] : []),
   ])
     copy(join(source, entry), entry);
   for (const entry of [

@@ -28,12 +28,34 @@ try {
         });
         if (name === "game-2d") await page.locator("canvas").waitFor();
         if (name === "admin") await page.locator("tbody tr").first().waitFor();
+        if (name === "multiplayer") {
+          await page.locator("#network.live").waitFor();
+        }
         if (await page.evaluate(() => "__forge" in window))
           throw new Error("Production debug API");
         if (errors.length) throw new Error(errors.join("\n"));
         const path = join(root, "test-results", name + "-" + device + ".png");
         await page.screenshot({ path, fullPage: true });
         console.log(path);
+        if (name === "multiplayer") {
+          await page.locator("#create").click();
+          await page.locator("#code").waitFor();
+          const guest = await browser.newPage({ viewport: { width, height } });
+          await guest.goto(page.url());
+          await guest
+            .locator("input")
+            .fill(await page.locator("#code").innerText());
+          await guest.locator("#join").click();
+          await page.locator("#actions").waitFor();
+          const match = join(
+            root,
+            "test-results",
+            `multiplayer-match-${device}.png`,
+          );
+          await page.screenshot({ path: match, fullPage: true });
+          console.log(match);
+          await guest.close();
+        }
         await page.close();
       }
     } finally {

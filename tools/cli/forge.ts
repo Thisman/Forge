@@ -4,7 +4,7 @@ import { create, root, templates } from "./create.ts";
 
 const [command, ...args] = process.argv.slice(2);
 const help =
-  "forge create <landing|admin|game-2d> <directory> [--no-git]\nforge list\nforge docs <core|testing|game-debug>";
+  `forge create <${templates.join("|")}> <directory> [--no-git]\nforge list\nforge docs <core|testing|game-debug>`;
 try {
   if (!command || ["help", "--help", "-h"].includes(command)) console.log(help);
   else if (command === "list") console.log(templates.join("\n"));

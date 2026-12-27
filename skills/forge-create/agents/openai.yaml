@@ -1,4 +1,4 @@
 interface:
   display_name: "Forge"
-  short_description: "Создание лендингов, админок и 2D-игр через Forge"
+  short_description: "Лендинги, админки, одиночные и сетевые игры через Forge"
   default_prompt: "Используй $forge-create для создания нового проекта через Forge и проверь его сборку."

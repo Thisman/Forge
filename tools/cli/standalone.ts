@@ -16,8 +16,14 @@ for (const name of templates) {
   );
   const cwd = join(scratch, name);
   execFileSync("git", ["status", "--short"], { cwd });
+  // The workspace checks Vite. Verify the exported game through its Node server.
+  const env = { ...process.env, FORGE_TEST_PRODUCTION: "1" };
   for (const args of [["install", "--prefer-offline"], ["verify"]])
-    execFileSync(process.execPath, [pnpm, ...args], { cwd, stdio: "inherit" });
+    execFileSync(process.execPath, [pnpm, ...args], {
+      cwd,
+      env,
+      stdio: "inherit",
+    });
 }
 
 rmSync(scratch, { recursive: true, maxRetries: 3 });

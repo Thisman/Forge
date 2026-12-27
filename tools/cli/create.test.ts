@@ -19,6 +19,20 @@ test("each exported project is independent and protected against overwrite", () 
       const manifest = readFileSync(join(path, "package.json"), "utf8");
       expect(manifest).not.toContain("workspace:");
       expect(manifest).toContain("link:./vendor/testing-");
+      if (template === "multiplayer") {
+        expect(JSON.parse(manifest).scripts.start).toBe(
+          "node src/server/index.ts",
+        );
+        for (const file of [
+          "vite.config.ts",
+          "src/server/index.ts",
+          "src/server/socket.ts",
+        ]) {
+          expect(readFileSync(join(path, file), "utf8")).not.toContain(
+            "D:\\Projects",
+          );
+        }
+      }
       expect(() => create(template, path, false)).toThrow(/EEXIST/);
       expect(readFileSync(join(path, "package.json"), "utf8")).toBe(manifest);
     }
